@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verdun's Agency LLC — Premium Insurance Coverage</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dark: #8B6914;
+  --navy: #0A0F1E;
+  --navy-mid: #111827;
+  --navy-light: #1C2540;
+  --white: #F8F6F0;
+  --gray: #9CA3AF;
+  --green: #2ECC71;
+  --red: #E74C3C;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.1s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transition: all 0.15s ease;
+  opacity: 0.6;
+}
+
+/* CANVAS PARTICLES */
+#particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* ═══════════════════════════════════════ NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(10, 15, 30, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 14px 60px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: rgba(248,246,240,0.7);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.nav-phone {
+  font-size: 13px;
+  color: var(--gold);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--navy);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+.btn-primary:hover::before { transform: translateX(100%); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(248,246,240,0.3);
+  padding: 12px 28px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ═══════════════════════════════════════ HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  z-index: 2;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(46,204,113,0.04) 0%, transparent 50%),
+              linear-gradient(135deg, #0A0F1E 0%, #0D1426 50%, #0A0F1E 100%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 0 60px;
+  max-width: 680px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.3s forwards;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(56px, 7vw, 92px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero p {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(248,246,240,0.6);
+  max-width: 460px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.7s forwards;
+}
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(248,246,240,0.1);
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.1s forwards;
+}
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(248,246,240,0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* COVERAGE CARD */
+.coverage-card {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(28, 37, 64, 0.8);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 16px;
+  padding: 40px;
+  width: 380px;
+  opacity: 0;
+  animation: slideLeft 0.8s ease 1.2s forwards;
+  z-index: 10;
+}
+.coverage-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+.coverage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(248,246,240,0.07);
+  cursor: none;
+  transition: all 0.3s;
+  border-radius: 8px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.coverage-item:hover {
+  background: rgba(201,168,76,0.08);
+  border-color: transparent;
+  transform: translateX(4px);
+}
+.coverage-item:last-child { border-bottom: none; }
+.coverage-item-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.coverage-icon {
+  width: 36px; height: 36px;
+  background: rgba(201,168,76,0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.coverage-item span {
+  font-size: 14px;
+  font-weight: 500;
+}
+.coverage-arrow { color: var(--gold); font-size: 18px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translate(40px, -50%); }
+  to { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.5s forwards;
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ═══════════════════════════════════════ SECTIONS */
+section { position: relative; z-index: 2; }
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  line-height: 1.1;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* ═══════════════════════════════════════ SPECIALTY */
+.specialty {
+  padding: 120px 60px;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+}
+.specialty-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 60px;
+}
+.specialty-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.specialty-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 380px;
+  cursor: none;
+  group: true;
+}
+.specialty-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,15,30,0.95) 0%, rgba(10,15,30,0.3) 60%, transparent 100%);
+  z-index: 2;
+  transition: opacity 0.4s;
+}
+.specialty-card:hover::before {
+  background: linear-gradient(to top, rgba(10,15,30,0.98) 0%, rgba(10,15,30,0.6) 60%, rgba(201,168,76,0.1) 100%);
+}
+.specialty-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+  z-index: 1;
+}
+.specialty-card:hover .specialty-card-bg { transform: scale(1.08); }
+.specialty-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px;
+  z-index: 3;
+}
+.specialty-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.specialty-card p {
+  font-size: 13px;
+  color: rgba(248,246,240,0.6);
+  line-height: 1.5;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+.specialty-card:hover p { transform: translateY(0); opacity: 1; }
+.specialty-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.2);
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+
+/* Specialty card backgrounds using CSS gradients (since we can't load external images) */
+.card-boat .specialty-card-bg {
+  background: linear-gradient(135deg, #0d2137 0%, #1a4a6e 40%, #0a2744 100%);
+}
+.card-boat .specialty-card-bg::after {
+  content: '⛵';
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 80px;
+  opacity: 0.15;
+  filter: blur(1px);
+}
+.card-motorcycle .specialty-card-bg {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 40%, #1a0a2e 100%);
+}
+.card-rv .specialty-card-bg {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 40%, #2c5364 100%);
+}
+.card-atv .specialty-card-bg {
+  background: linear-gradient(135deg, #1a2a1a 0%, #2d4a1e 40%, #1a3a1a 100%);
+}
+
+/* ═══════════════════════════════════════ ABOUT */
+.about {
+  padding: 120px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+  background: var(--navy-mid);
+}
+.about-visual {
+  position: relative;
+}
+.about-img-main {
+  width: 100%;
+  height: 480px;
+  background: linear-gradient(135deg, #1C2540 0%, #2d3a6e 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(201,168,76,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.about-img-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, rgba(201,168,76,0.15) 0%, transparent 60%);
+}
+.about-img-overlay {
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.about-years {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.about-years-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); }
+.about-content p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(248,246,240,0.65);
+  margin-bottom: 20px;
+}
+.about-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 36px 0;
+}
+.about-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(248,246,240,0.8);
+}
+.check-icon {
+  width: 22px; height: 22px;
+  background: rgba(46,204,113,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ═══════════════════════════════════════ SERVICES */
+.services {
+  padding: 120px 60px;
+  background: var(--navy);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 60px;
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.service-item {
+  padding: 48px 32px;
+  background: rgba(28,37,64,0.4);
+  cursor: none;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+.service-item::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.service-item:hover { background: rgba(201,168,76,0.06); }
+.service-item:hover::before { transform: scaleX(1); }
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.2);
+  line-height: 1;
+  margin-bottom: 24px;
+  transition: color 0.4s;
+}
+.service-item:hover .service-num { color: rgba(201,168,76,0.5); }
+.service-item h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+.service-item p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* ═══════════════════════════════════════ QUOTE */
+.quote-section {
+  padding: 120px 60px;
+  background: linear-gradient(135deg, #0A0F1E 0%, #0D1426 50%, #0A0F1E 100%);
+  position: relative;
+  overflow: hidden;
+}
+.quote-section::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+}
+.quote-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.quote-info h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+.quote-info p {
+  font-size: 15px;
+  color: rgba(248,246,240,0.6);
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+.contact-methods { display: flex; flex-direction: column; gap: 16px; }
+.contact-method {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: rgba(28,37,64,0.5);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--white);
+  cursor: none;
+  transition: all 0.3s;
+}
+.contact-method:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.05); transform: translateX(4px); }
+.contact-method-icon {
+  width: 44px; height: 44px;
+  background: rgba(201,168,76,0.1);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.contact-method-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.contact-method-value { font-size: 13px; color: var(--gold); }
+
+/* FORM */
+.quote-form {
+  background: rgba(28,37,64,0.6);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 16px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(10,15,30,0.6);
+  border: 1px solid rgba(248,246,240,0.1);
+  color: var(--white);
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s;
+  outline: none;
+  cursor: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(10,15,30,0.8);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+}
+.form-group select option { background: var(--navy-mid); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.btn-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--navy);
+  border: none;
+  padding: 16px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+}
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 20px;
+  color: var(--green);
+  font-size: 15px;
+}
+
+/* ═══════════════════════════════════════ CARRIERS */
+.carriers {
+  padding: 80px 60px;
+  background: var(--navy-mid);
+  text-align: center;
+}
+.carriers h3 {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 48px;
+}
+.carriers-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.carrier-item {
+  background: rgba(28,37,64,0.5);
+  border: 1px solid rgba(248,246,240,0.07);
+  border-radius: 8px;
+  padding: 20px 32px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(248,246,240,0.5);
+  cursor: none;
+  transition: all 0.3s;
+  letter-spacing: 0.5px;
+}
+.carrier-item:hover {
+  border-color: rgba(201,168,76,0.3);
+  color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+
+/* ═══════════════════════════════════════ FOOTER */
+footer {
+  background: #060B17;
+  padding: 80px 60px 40px;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+.footer-brand p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(248,246,240,0.45);
+  margin: 16px 0 24px;
+}
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+.social-btn {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: none;
+  transition: all 0.3s;
+  text-decoration: none;
+  color: var(--white);
+}
+.social-btn:hover { background: rgba(201,168,76,0.15); border-color: var(--gold); color: var(--gold); }
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  font-size: 13px;
+  color: rgba(248,246,240,0.45);
+  text-decoration: none;
+  cursor: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-contact p {
+  font-size: 13px;
+  color: rgba(248,246,240,0.45);
+  line-height: 1.8;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.footer-contact span { color: var(--gold); flex-shrink: 0; }
+.newsletter-input-group {
+  display: flex;
+  gap: 0;
+  margin-top: 16px;
+}
+.newsletter-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-right: none;
+  color: var(--white);
+  padding: 12px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+  cursor: none;
+}
+.newsletter-btn {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 12px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: none;
+  border-radius: 0 4px 4px 0;
+  transition: all 0.3s;
+}
+.newsletter-btn:hover { background: var(--gold-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-bottom p { font-size: 12px; color: rgba(248,246,240,0.3); }
+.admin-link {
+  font-size: 11px;
+  color: rgba(248,246,240,0.2);
+  text-decoration: none;
+  cursor: none;
+  transition: color 0.3s;
+}
+.admin-link:hover { color: var(--gold); }
+
+/* ═══════════════════════════════════════ SCROLL ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════ ADMIN PANEL */
+.admin-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 10000;
+  backdrop-filter: blur(10px);
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.admin-overlay.open { display: flex; }
+.admin-panel {
+  width: 480px;
+  height: 100vh;
+  background: var(--navy-mid);
+  border-left: 1px solid rgba(201,168,76,0.2);
+  overflow-y: auto;
+  animation: slideInRight 0.4s ease;
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.admin-header {
+  padding: 28px 32px;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--navy-mid);
+  z-index: 10;
+}
+.admin-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+.admin-header h2 span { color: var(--gold); }
+.admin-close {
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 22px;
+  cursor: none;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+.admin-close:hover { opacity: 1; }
+.admin-body { padding: 32px; }
+.admin-section { margin-bottom: 36px; }
+.admin-section-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+.admin-field { margin-bottom: 16px; }
+.admin-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--gray);
+  margin-bottom: 6px;
+}
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  width: 100%;
+  background: rgba(10,15,30,0.6);
+  border: 1px solid rgba(248,246,240,0.1);
+  color: var(--white);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s;
+  cursor: none;
+}
+.admin-field input:focus,
+.admin-field textarea:focus { border-color: rgba(201,168,76,0.4); }
+.admin-field textarea { resize: vertical; min-height: 80px; }
+.admin-save {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--navy);
+  border: none;
+  padding: 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: none;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+.admin-save:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+.admin-success {
+  display: none;
+  color: var(--green);
+  font-size: 13px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* LOGIN */
+.admin-login {
+  padding: 60px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.admin-login h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+.admin-login p { font-size: 13px; color: var(--gray); margin-bottom: 32px; }
+.admin-login input {
+  width: 100%;
+  background: rgba(10,15,30,0.6);
+  border: 1px solid rgba(248,246,240,0.15);
+  color: var(--white);
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 16px;
+  text-align: center;
+  letter-spacing: 3px;
+  cursor: none;
+}
+.admin-login button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--navy);
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: none;
+  transition: all 0.3s;
+}
+.admin-login button:hover { transform: translateY(-2px); }
+.admin-error { color: var(--red); font-size: 13px; margin-top: 12px; display: none; }
+.admin-dashboard { display: none; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--navy-light);
+  border: 1px solid var(--gold);
+  color: var(--white);
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 99999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* FLOATING SHAPES */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+.shape-1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+  top: 20%; right: 10%;
+  animation: float 8s ease-in-out infinite;
+}
+.shape-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(46,204,113,0.03) 0%, transparent 70%);
+  bottom: 20%; left: 5%;
+  animation: float 10s ease-in-out 2s infinite reverse;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-20px) rotate(5deg); }
+  66% { transform: translateY(10px) rotate(-3deg); }
+}
+
+/* COUNTER ANIMATION */
+.counter { display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Particles Canvas -->
+<canvas id="particles"></canvas>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════ NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Verdun's <span>Agency</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#quote">Get a Quote</a></li>
+    <li><a href="#quote">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:9855098078" class="nav-phone">📞 985-509-8078</a>
+    <a href="#quote" class="btn-primary">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- ═══════ HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Premium Protection Tailored For You</div>
+    <h1>Protect What <em>Matters</em> Most.</h1>
+    <p>Experience luxury service and personalized coverage tailored to your unique lifestyle and business needs. We work for you — not the insurance companies.</p>
+    <div class="hero-btns">
+      <a href="#quote" class="btn-primary">Get a Quote Now</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num"><span class="counter" data-target="15">0</span>+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="hero-stat-num"><span class="counter" data-target="5000">0</span>+</div>
+        <div class="hero-stat-label">Clients Protected</div>
+      </div>
+      <div>
+        <div class="hero-stat-num"><span class="counter" data-target="8">0</span></div>
+        <div class="hero-stat-label">Coverage Types</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="coverage-card">
+    <h3>Select Coverage</h3>
+    <div class="coverage-item" onclick="scrollToQuote('Auto Insurance')">
+      <div class="coverage-item-left">
+        <div class="coverage-icon">🚗</div>
+        <span>Auto Insurance</span>
+      </div>
+      <span class="coverage-arrow">→</span>
+    </div>
+    <div class="coverage-item" onclick="scrollToQuote('Home Insurance')">
+      <div class="coverage-item-left">
+        <div class="coverage-icon">🏠</div>
+        <span>Home Insurance</span>
+      </div>
+      <span class="coverage-arrow">→</span>
+    </div>
+    <div class="coverage-item" onclick="scrollToQuote('Commercial')">
+      <div class="coverage-item-left">
+        <div class="coverage-icon">🏢</div>
+        <span>Commercial</span>
+      </div>
+      <span class="coverage-arrow">→</span>
+    </div>
+    <div class="coverage-item" onclick="scrollToQuote('Flood Coverage')">
+      <div class="coverage-item-left">
+        <div class="coverage-icon">🌊</div>
+        <span>Flood Coverage</span>
+      </div>
+      <span class="coverage-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════ SPECIALTY -->
+<section class="specialty" id="specialty">
+  <div class="specialty-header reveal">
+    <div>
+      <div class="section-label">Specialty Coverage</div>
+      <h2 class="section-title">We Insure All Your <em>Transportation</em></h2>
+    </div>
+    <a href="#quote" class="btn-outline">View All Services →</a>
+  </div>
+  <div class="specialty-grid">
+    <div class="specialty-card card-boat reveal reveal-delay-1">
+      <div class="specialty-card-bg"></div>
+      <div class="specialty-card-content">
+        <div class="specialty-tag">Marine</div>
+        <h3>Boat Insurance</h3>
+        <p>Comprehensive coverage for watercraft of all types and sizes.</p>
+      </div>
+    </div>
+    <div class="specialty-card card-motorcycle reveal reveal-delay-2">
+      <div class="specialty-card-bg"></div>
+      <div class="specialty-card-content">
+        <div class="specialty-tag">Motorcycle</div>
+        <h3>Motorcycle</h3>
+        <p>Tailored protection for your ride, on any road you choose.</p>
+      </div>
+    </div>
+    <div class="specialty-card card-rv reveal reveal-delay-3">
+      <div class="specialty-card-bg"></div>
+      <div class="specialty-card-content">
+        <div class="specialty-tag">Recreational</div>
+        <h3>RV Coverage</h3>
+        <p>Your home on wheels deserves the best protection available.</p>
+      </div>
+    </div>
+    <div class="specialty-card card-atv reveal reveal-delay-4">
+      <div class="specialty-card-bg"></div>
+      <div class="specialty-card-content">
+        <div class="specialty-tag">Off-Road</div>
+        <h3>ATV & Off-Road</h3>
+        <p>Off the beaten path? We've got your adventure covered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVICES -->
+<section class="services" id="services">
+  <div class="reveal">
+    <div class="section-label">What We Cover</div>
+    <h2 class="section-title">Complete <em>Protection</em> Suite</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-item reveal reveal-delay-1">
+      <div class="service-num">01</div>
+      <h4>Auto Insurance</h4>
+      <p>Full coverage for personal and commercial vehicles with competitive rates.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-2">
+      <div class="service-num">02</div>
+      <h4>Home Insurance</h4>
+      <p>Protect your property and everything inside it from life's uncertainties.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-3">
+      <div class="service-num">03</div>
+      <h4>Commercial</h4>
+      <p>Business insurance solutions tailored to your industry and risk profile.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-4">
+      <div class="service-num">04</div>
+      <h4>Flood Coverage</h4>
+      <p>Essential protection for Louisiana homeowners in flood-prone areas.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-1">
+      <div class="service-num">05</div>
+      <h4>Boat Insurance</h4>
+      <p>Comprehensive marine coverage for any vessel, any waterway.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-2">
+      <div class="service-num">06</div>
+      <h4>Motorcycle</h4>
+      <p>Specialized coverage designed for riders who demand the best.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-3">
+      <div class="service-num">07</div>
+      <h4>RV Coverage</h4>
+      <p>All-inclusive policies for your recreational vehicle adventures.</p>
+    </div>
+    <div class="service-item reveal reveal-delay-4">
+      <div class="service-num">08</div>
+      <h4>ATV & Off-Road</h4>
+      <p>Purpose-built coverage for off-road vehicles and powersports.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-main">
+      <span style="font-size:120px;opacity:0.15;position:relative;z-index:1;">🏛️</span>
+    </div>
+    <div class="about-img-overlay">
+      <div class="about-years"><span class="counter" data-target="15">0</span>+</div>
+      <div class="about-years-label">Years of Excellence</div>
+    </div>
+  </div>
+  <div class="about-content reveal reveal-delay-2">
+    <div class="section-label">About Our Agency</div>
+    <h2 class="section-title">Personalized Coverage, <em>Personally Yours.</em></h2>
+    <p style="margin-top:24px;">With over 15 years of industry experience, Verdun's Agency was founded on a simple principle: making a real difference in people's lives. We are dedicated to providing exceptional service and reliable protection to our community.</p>
+    <p>Our focus is always on helping our customers, not just making a sale. As an independent insurance agency, we work directly for you — not the insurance companies — ensuring your unique needs remain our top priority.</p>
+    <div class="about-checks">
+      <div class="about-check">
+        <div class="check-icon">✓</div>
+        <span>Over 15 years of industry experience</span>
+      </div>
+      <div class="about-check">
+        <div class="check-icon">✓</div>
+        <span>Family owned and operated agency</span>
+      </div>
+      <div class="about-check">
+        <div class="check-icon">✓</div>
+        <span>Personalized insurance coverage</span>
+      </div>
+      <div class="about-check">
+        <div class="check-icon">✓</div>
+        <span>Working for you, not the companies</span>
+      </div>
+    </div>
+    <a href="#quote" class="btn-primary">Start Your Coverage Today</a>
+  </div>
+</section>
+
+<!-- ═══════ QUOTE -->
+<section class="quote-section" id="quote">
+  <div class="quote-inner">
+    <div class="quote-info reveal">
+      <div class="section-label">Get Protected Today</div>
+      <h2>Get Your Free <em>Quote</em></h2>
+      <p>Reach out to us today and let's find the perfect coverage for your needs. Our agents are standing by to help you protect what matters most.</p>
+      <div class="contact-methods">
+        <a href="mailto:verdunagencyllc@yahoo.com" class="contact-method">
+          <div class="contact-method-icon">✉️</div>
+          <div>
+            <div class="contact-method-title">Email Us</div>
+            <div class="contact-method-value">verdunagencyllc@yahoo.com</div>
+          </div>
+        </a>
+        <a href="tel:9855098078" class="contact-method">
+          <div class="contact-method-icon">📞</div>
+          <div>
+            <div class="contact-method-title">Call Us</div>
+            <div class="contact-method-value">985-509-8078</div>
+          </div>
+        </a>
+        <a href="sms:9855098078" class="contact-method">
+          <div class="contact-method-icon">💬</div>
+          <div>
+            <div class="contact-method-title">Text Us</div>
+            <div class="contact-method-value">985-509-8078</div>
+          </div>
+        </a>
+        <div class="contact-method" style="cursor:default;">
+          <div class="contact-method-icon">📍</div>
+          <div>
+            <div class="contact-method-title">Visit Us</div>
+            <div class="contact-method-value">844 Marguerite St, Morgan City, LA 70380</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="quote-form reveal reveal-delay-2">
+      <div id="formContent">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="(985) 509-8078">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Insurance Type</label>
+          <select id="insuranceType">
+            <option value="">Select Coverage Needed...</option>
+            <option>Auto Insurance</option>
+            <option>Home Insurance</option>
+            <option>Commercial</option>
+            <option>Flood Coverage</option>
+            <option>Boat Insurance</option>
+            <option>Motorcycle</option>
+            <option>RV Coverage</option>
+            <option>ATV & Off-Road</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>How Can We Help?</label>
+          <textarea id="message" placeholder="Tell us about your insurance needs..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">Submit Request ✦</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div style="font-size:40px;margin-bottom:16px;">✅</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:8px;">Thank You!</div>
+        <div style="font-size:14px;color:var(--gray);">We'll be in touch within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CARRIERS -->
+<section class="carriers reveal">
+  <h3>Trusted Carriers</h3>
+  <div class="carriers-grid">
+    <div class="carrier-item">Imperial Fire & Casualty</div>
+    <div class="carrier-item">Safeway Insurance</div>
+    <div class="carrier-item">Foremost Insurance Group</div>
+    <div class="carrier-item">GeoVera Insurance</div>
+    <div class="carrier-item">Louisiana Citizens</div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:24px;">Verdun's <span style="color:var(--gold)">Agency</span></div>
+      <p>Personalized auto, home, commercial, and flood insurance coverage. Experience luxury service with Verdun's Agency — protecting Louisiana families for over 15 years.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="mailto:verdunagencyllc@yahoo.com" class="social-btn">✉</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#home">→ Home</a></li>
+        <li><a href="#about">→ About Us</a></li>
+        <li><a href="#quote">→ Get A Quote</a></li>
+        <li><a href="#quote">→ Contact Us</a></li>
+        <li><a href="#services">→ Helpful Info</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Coverage</h4>
+      <ul class="footer-links">
+        <li><a href="#quote">→ Auto Insurance</a></li>
+        <li><a href="#quote">→ Home Insurance</a></li>
+        <li><a href="#quote">→ Commercial</a></li>
+        <li><a href="#quote">→ Flood Coverage</a></li>
+        <li><a href="#specialty">→ Specialty</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact Us</h4>
+      <p><span>📍</span> 844 Marguerite St<br>Morgan City, LA 70380</p>
+      <p><span>📞</span> <a href="tel:9855098078" style="color:inherit;text-decoration:none;">985-509-8078</a></p>
+      <p><span>✉️</span> <a href="mailto:verdunagencyllc@yahoo.com" style="color:inherit;text-decoration:none;">verdunagencyllc@yahoo.com</a></p>
+      <h4 style="margin-top:20px;">Newsletter</h4>
+      <p>Subscribe for the latest updates and offers.</p>
+      <div class="newsletter-input-group">
+        <input type="email" class="newsletter-input" placeholder="Your email address">
+        <button class="newsletter-btn" onclick="subscribeNewsletter()">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Verdun's Agency LLC. All rights reserved.</p>
+    <a href="#" class="admin-link" onclick="openAdmin(event)">Admin Panel</a>
+  </div>
+</footer>
+
+<!-- ═══════ ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdminOutside(event)">
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <h2>Admin <span>Panel</span></h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="admin-login" id="adminLogin">
+      <div style="font-size:48px;margin-bottom:20px;">🔐</div>
+      <h3>Admin Access</h3>
+      <p>Enter your password to manage website content</p>
+      <input type="password" id="adminPassword" placeholder="Enter password" onkeypress="if(event.key==='Enter')checkPassword()">
+      <button onclick="checkPassword()">Access Dashboard</button>
+      <div class="admin-error" id="adminError">Incorrect password. Try again.</div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="admin-dashboard" id="adminDashboard">
+      <div class="admin-body">
+
+        <div class="admin-section">
+          <div class="admin-section-title">Business Info</div>
+          <div class="admin-field">
+            <label>Business Name</label>
+            <input type="text" id="admin-name" value="Verdun's Agency LLC">
+          </div>
+          <div class="admin-field">
+            <label>Phone Number</label>
+            <input type="text" id="admin-phone" value="985-509-8078">
+          </div>
+          <div class="admin-field">
+            <label>Email Address</label>
+            <input type="text" id="admin-email" value="verdunagencyllc@yahoo.com">
+          </div>
+          <div class="admin-field">
+            <label>Address</label>
+            <input type="text" id="admin-address" value="844 Marguerite St, Morgan City, LA 70380">
+          </div>
+          <button class="admin-save" onclick="saveSection('contact')">Save Business Info</button>
+          <div class="admin-success" id="success-contact">✓ Saved successfully!</div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">Hero Section</div>
+          <div class="admin-field">
+            <label>Hero Headline</label>
+            <input type="text" id="admin-headline" value="Protect What Matters Most.">
+          </div>
+          <div class="admin-field">
+            <label>Hero Subtext</label>
+            <textarea id="admin-subtext">Experience luxury service and personalized coverage tailored to your unique lifestyle and business needs.</textarea>
+          </div>
+          <div class="admin-field">
+            <label>Badge Text</label>
+            <input type="text" id="admin-badge" value="Premium Protection Tailored For You">
+          </div>
+          <button class="admin-save" onclick="saveSection('hero')">Save Hero Content</button>
+          <div class="admin-success" id="success-hero">✓ Saved successfully!</div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">Stats</div>
+          <div class="admin-field">
+            <label>Years Experience</label>
+            <input type="number" id="admin-years" value="15">
+          </div>
+          <div class="admin-field">
+            <label>Clients Protected</label>
+            <input type="number" id="admin-clients" value="5000">
+          </div>
+          <div class="admin-field">
+            <label>Coverage Types</label>
+            <input type="number" id="admin-coverage" value="8">
+          </div>
+          <button class="admin-save" onclick="saveSection('stats')">Save Stats</button>
+          <div class="admin-success" id="success-stats">✓ Saved successfully!</div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">About Section</div>
+          <div class="admin-field">
+            <label>About Paragraph 1</label>
+            <textarea id="admin-about1">With over 15 years of industry experience, Verdun's Agency was founded on a simple principle: making a real difference in people's lives.</textarea>
+          </div>
+          <div class="admin-field">
+            <label>About Paragraph 2</label>
+            <textarea id="admin-about2">Our focus is always on helping our customers, not just making a sale. As an independent insurance agency, we work directly for you — not the insurance companies.</textarea>
+          </div>
+          <button class="admin-save" onclick="saveSection('about')">Save About Content</button>
+          <div class="admin-success" id="success-about">✓ Saved successfully!</div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">Appearance</div>
+          <div class="admin-field">
+            <label>Accent Color</label>
+            <input type="color" id="admin-color" value="#C9A84C" style="height:44px;">
+          </div>
+          <button class="admin-save" onclick="saveSection('appearance')">Apply Changes</button>
+          <div class="admin-success" id="success-appearance">✓ Applied!</div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-title">Change Password</div>
+          <div class="admin-field">
+            <label>New Password</label>
+            <input type="password" id="admin-newpass" placeholder="Enter new password">
+          </div>
+          <button class="admin-save" onclick="changePassword()">Update Password</button>
+          <div class="admin-success" id="success-password">✓ Password updated!</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.left = mx - 4 + 'px';
+  cursor.style.top = my - 4 + 'px';
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx - 20 + 'px';
+  cursorRing.style.top = ry - 20 + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a, button, .coverage-item, .specialty-card, .service-item, .carrier-item, .social-btn, .contact-method').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursorRing.style.transform = 'scale(1.8)'; cursor.style.transform = 'scale(0.5)'; });
+  el.addEventListener('mouseleave', () => { cursorRing.style.transform = 'scale(1)'; cursor.style.transform = 'scale(1)'; });
+});
+
+// ─── PARTICLES
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + 0.3,
+    dx: (Math.random() - 0.5) * 0.3,
+    dy: (Math.random() - 0.5) * 0.3,
+    o: Math.random() * 0.4 + 0.1
+  });
+}
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${p.o})`;
+    ctx.fill();
+    p.x += p.dx; p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ─── NAVBAR SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ─── REVEAL ON SCROLL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── COUNTER ANIMATION
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.target);
+      let count = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        count = Math.min(count + step, target);
+        e.target.textContent = Math.floor(count).toLocaleString();
+        if (count >= target) clearInterval(timer);
+      }, 25);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// ─── SCROLL TO QUOTE
+function scrollToQuote(type) {
+  document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    const sel = document.getElementById('insuranceType');
+    for (let o of sel.options) { if (o.value === type) { sel.value = type; break; } }
+  }, 800);
+}
+
+// ─── FORM SUBMIT
+function submitForm() {
+  const fname = document.getElementById('fname').value;
+  const lname = document.getElementById('lname').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  if (!fname || !lname || !email || !phone) { showToast('Please fill in all required fields.'); return; }
+  document.getElementById('formContent').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+  showToast('✓ Request submitted successfully!');
+}
+
+// ─── NEWSLETTER
+function subscribeNewsletter() {
+  showToast('✓ You\'ve been subscribed!');
+}
+
+// ─── TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── ADMIN
+let adminPass = 'verduns2026';
+let adminLoggedIn = false;
+
+function openAdmin(e) {
+  e.preventDefault();
+  document.getElementById('adminOverlay').classList.add('open');
+}
+function closeAdmin() {
+  document.getElementById('adminOverlay').classList.remove('open');
+}
+function closeAdminOutside(e) {
+  if (e.target === document.getElementById('adminOverlay')) closeAdmin();
+}
+function checkPassword() {
+  const pw = document.getElementById('adminPassword').value;
+  if (pw === adminPass) {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'block';
+    adminLoggedIn = true;
+  } else {
+    document.getElementById('adminError').style.display = 'block';
+    document.getElementById('adminPassword').value = '';
+  }
+}
+
+function saveSection(section) {
+  if (section === 'hero') {
+    const h = document.getElementById('admin-headline').value;
+    document.querySelector('.hero h1').innerHTML = h.replace('Matters', '<em>Matters</em>');
+    document.querySelector('.hero-badge').innerHTML = `<span style="width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;display:inline-block;"></span> ${document.getElementById('admin-badge').value}`;
+    document.querySelector('.hero p').textContent = document.getElementById('admin-subtext').value;
+  }
+  if (section === 'stats') {
+    document.querySelectorAll('.counter')[0].dataset.target = document.getElementById('admin-years').value;
+    document.querySelectorAll('.counter')[1].dataset.target = document.getElementById('admin-clients').value;
+    document.querySelectorAll('.counter')[2].dataset.target = document.getElementById('admin-coverage').value;
+  }
+  if (section === 'appearance') {
+    const color = document.getElementById('admin-color').value;
+    document.documentElement.style.setProperty('--gold', color);
+  }
+  if (section === 'password') {
+    const np = document.getElementById('admin-newpass').value;
+    if (np.length >= 6) { adminPass = np; }
+  }
+  const el = document.getElementById('success-' + section);
+  if (el) { el.style.display = 'block'; setTimeout(() => el.style.display = 'none', 2500); }
+  showToast('✓ Changes saved!');
+}
+
+function changePassword() {
+  const np = document.getElementById('admin-newpass').value;
+  if (np.length >= 6) {
+    adminPass = np;
+    document.getElementById('admin-newpass').value = '';
+    document.getElementById('success-password').style.display = 'block';
+    setTimeout(() => document.getElementById('success-password').style.display = 'none', 2500);
+    showToast('✓ Password updated!');
+  } else {
+    showToast('Password must be at least 6 characters.');
+  }
+}
+
+// ─── KEYBOARD SHORTCUT: ESC to close admin
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdmin(); });
+</script>
+</body>
+</html>
